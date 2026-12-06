@@ -1,0 +1,21 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Clone Repository') {
+            steps {
+                git branch: 'main', url: 'https://github.com/AndreaShanmu/SSS2026.git'
+            }
+        }
+        stage('Build Backend') {
+            steps {
+                sh 'docker build -t banking-backend:1.0 SomeBankingApp/backend'
+            }
+        }
+        stage('Build Frontend') {
+            steps {
+                sh 'docker build -t banking-frontend:1.0 SomeBankingApp/frontend'
+            }
+        }
+    }
+}
